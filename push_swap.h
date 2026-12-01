@@ -32,12 +32,12 @@ typedef enum s_strategy
 	SIMPLE,
 	MEDIUM,
 	COMPLEX,
-	ADAPTIVE,
-	INVALID
+	ADAPTIVE
 }					t_strategy;
 
 typedef struct s_config
 {
+	bool count_only;
 	double			disorder;
 	t_strategy		selected;
 	t_strategy		used;

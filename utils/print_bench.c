@@ -70,6 +70,7 @@ void	print_bench(t_stack *a)
 	if (!a || !a->config)
 		return ;
 	print_disorder(a);
+	
 	ft_putstr_fd("[bench] strategy: ", 2);
 	ft_putstr_fd(strategy_name(a->config->selected), 2);
 	ft_putstr_fd(" / ", 2);

@@ -29,6 +29,7 @@ void	init_config(t_config *cfg)
 	cfg->used = ADAPTIVE;
 	cfg->selected = ADAPTIVE;
 	cfg->bench = false;
+	cfg->count_only=false;
 }
 
 bool	is_flag(char *s)
@@ -47,19 +48,35 @@ int	apply_flag(char *ch, t_config *cfg)
 		cfg->bench = true;
 		return (1);
 	}
+	if (ft_strncmp(ch, "--count-only", 13) == 0)
+	{
+		cfg->bench = true;
+		return (1);
+	}
 	return (apply_strategy(ch, cfg));
 }
 
 int	parse_flags(char **argv, t_config *cfg)
 {
-	int	i;
+	int	r;
+	int	w;
 
-	i = 1;
-	while (argv[i] && is_flag(argv[i]))
+	r = 1;
+	w = 1;
+	while (argv[r])
 	{
-		if (!apply_flag(argv[i], cfg))
-			return (-1);
-		i++;
+		if (is_flag(argv[r]))
+		{
+			if (!apply_flag(argv[r], cfg))
+				return (-1);
+		}
+		else
+		{
+			argv[w] = argv[r];
+			w++;
+		}
+		r++;
 	}
-	return (i - 1);
+	argv[w] = NULL;
+	return (w - 1);
 }

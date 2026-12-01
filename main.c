@@ -39,11 +39,11 @@ static int	init_stacks(t_stack *a, t_stack *b, t_config *cfg, char **arr)
 	return (ok);
 }
 
-static t_strategy	pick_strategy(t_config *cfg)
+static t_strategy	pick_strategy(t_config *cfg, int size)
 {
 	if (cfg->selected != ADAPTIVE)
 		return (cfg->selected);
-	if (cfg->disorder < 0.2)
+	if (size <= 5 || cfg->disorder < 0.2)
 		return (SIMPLE);
 	if (cfg->disorder < 0.5)
 		return (MEDIUM);
@@ -57,7 +57,7 @@ static void	run_sort(t_stack *a, t_stack *b)
 	cfg = a->config;
 	assign_ranks(a);
 	cfg->disorder = compute_disorder(a);
-	cfg->used = pick_strategy(cfg);
+	cfg->used = pick_strategy(cfg, a->size);
 	if (is_sorted(a))
 		return ;
 	if (cfg->used == SIMPLE)
@@ -82,15 +82,15 @@ int	main(int argc, char **argv)
 	n = parse_flags(argv, &cfg);
 	if (n < 0)
 		return (print_error(), 1);
-	if (!argv[n + 1])
+	if (n == 0)
 		return (0);
-	arr = prepare_input(argv + n);
+	arr = prepare_input(argv);
 	if (!arr)
 		return (1);
 	if (!init_stacks(&a, &b, &cfg, arr))
 		return (print_error(), 1);
 	run_sort(&a, &b);
-	if (cfg.bench)
+	if (c)
 		print_bench(&a);
 	free_stack(&a);
 	free_stack(&b);

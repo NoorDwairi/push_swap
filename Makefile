@@ -1,7 +1,7 @@
 NAME	= push_swap
 
 CC		= cc
-CFLAGS	= -Wall -Wextra -Werror -Iincludes -Ilibft
+CFLAGS	= -Wall -Wextra -Werror -I. -Ilibft
 
 SRCS	= $(wildcard stratiges/*.c utils/*.c operations/*.c) main.c
 OBJS	= $(SRCS:.c=.o)
@@ -16,7 +16,7 @@ $(NAME): $(OBJS) $(LIBFT)
 $(LIBFT):
 	$(MAKE) -C libft
 
-%.o: %.c includes/push_swap.h
+%.o: %.c push_swap.h
 	$(CC) $(CFLAGS) -c $< -o $@
 
 clean:
